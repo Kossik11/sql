@@ -99,15 +99,15 @@ func (s ParcelService) Delete(number int) error {
 func main() {
 
 	db, err := sql.Open("sqlite", "tracker.db")
-  if err != nil {
-    fmt.Println("Ошибка подключения к базе данных:", err)
-    return
-  }
-  defer db.Close()
+	if err != nil {
+		fmt.Println("Ошибка подключения к базе данных:", err)
+		return
+	}
+	defer db.Close()
 
-  store := NewParcelStore(db)
+	store := NewParcelStore(db)
 
-  service := NewParcelService(store)
+	service := NewParcelService(store)
 
 	client := 1
 	address := "Псков, д. Пушкина, ул. Колотушкина, д. 5"
